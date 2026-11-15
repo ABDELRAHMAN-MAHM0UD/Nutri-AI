@@ -1,7 +1,7 @@
 package com.example.redemption.data.local
 
 import androidx.room.Database
-import androidx.room3.RoomDatabase
+import androidx.room.RoomDatabase
 import com.example.redemption.data.local.dao.MealDao
 import com.example.redemption.data.local.entity.MealEntity
 

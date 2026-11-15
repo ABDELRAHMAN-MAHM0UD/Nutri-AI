@@ -8,7 +8,7 @@ import javax.inject.Inject
 class AddMealUseCase @Inject constructor(
     private val repository: MealRepositoryImpl
 ) {
-    suspend fun invoke(meal: MealEntity){
+    suspend operator fun invoke(meal: MealEntity){
         repository.addMeal(meal)
     }
 }
