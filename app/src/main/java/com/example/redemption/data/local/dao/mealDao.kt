@@ -1,6 +1,7 @@
 package com.example.redemption.data.local.dao
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
@@ -17,6 +18,6 @@ interface MealDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertMeal(meal: MealEntity)
 
-    @Query("DELETE FROM meals_table WHERE id = :mealId")
-    fun deleteMeal(mealId: Long)
+    @Delete
+    suspend fun deleteMeal(meal: MealEntity)
 }
