@@ -33,6 +33,9 @@ class HomeViewModel @Inject constructor(
     private val _isAnalyzing = MutableStateFlow(false)
     val isAnalyzing: StateFlow<Boolean> = _isAnalyzing.asStateFlow()
 
+    var _errorMessage = MutableStateFlow<String?>(null)
+    val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
+
     fun onMealInputChange(newText: String) {
         _mealInput.value = newText
     }
@@ -43,6 +46,7 @@ class HomeViewModel @Inject constructor(
 
         viewModelScope.launch {
             _isAnalyzing.value = true
+            _errorMessage.value=null
             try {
                 val result = analyzeMealUseCase(
                     mealDescription = query,
@@ -51,6 +55,9 @@ class HomeViewModel @Inject constructor(
                 result.onSuccess { analyzedMeal ->
                     addMealUseCase(analyzedMeal)
                     _mealInput.value = ""
+                }
+                result.onFailure{
+                    _errorMessage.value = it.message ?:"Something wrong happend"
                 }
             } finally {
                 _isAnalyzing.value = false
@@ -82,4 +89,8 @@ class HomeViewModel @Inject constructor(
         }
 
 }
+
+    fun clearError(){
+        _errorMessage.value = null
+    }
 }
