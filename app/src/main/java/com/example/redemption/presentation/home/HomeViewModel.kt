@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 import java.sql.Time
 import java.time.LocalDateTime
 import javax.inject.Inject
+import com.example.redemption.BuildConfig
 
 
 @HiltViewModel
@@ -45,7 +46,7 @@ class HomeViewModel @Inject constructor(
             try {
                 val result = analyzeMealUseCase(
                     mealDescription = query,
-                    apiKey = "AQ.Ab8RN6KWwx65ajCkn96lg5omIa5lJvoHZ4nuju5FetCRmGCVEQ"
+                    apiKey = BuildConfig.GEMINI_API_KEY
                 )
                 result.onSuccess { analyzedMeal ->
                     addMealUseCase(analyzedMeal)

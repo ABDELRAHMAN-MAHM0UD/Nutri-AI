@@ -9,6 +9,9 @@ plugins {
 android {
     namespace = "com.example.redemption"
     compileSdk = 35
+    val localProperties = com.android.build.gradle.internal.cxx.configure.gradleLocalProperties(rootDir, providers)
+    val geminiApiKey = localProperties.getProperty("GEMINI_API_KEY") ?: ""
+
 
     defaultConfig {
         applicationId = "com.example.redemption"
@@ -18,6 +21,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
+
     }
 
     buildTypes {
@@ -38,6 +43,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 configurations.all {
